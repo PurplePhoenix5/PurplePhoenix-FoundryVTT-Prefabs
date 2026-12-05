@@ -1,0 +1,94 @@
+<div class="col left">
+  <button
+    type="button"
+    class="control-icon"
+    data-action="rotateLeft"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.RotateLeft'}} (Q)"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-rotate-left" inert></i>
+  </button>
+  <button
+    type="button"
+    class="control-icon"
+    data-action="rotateRight"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.RotateRight'}} (E)"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-rotate-right" inert></i>
+  </button>
+  <button
+    type="button"
+    class="control-icon"
+    data-action="flipH"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.FlipH'}} (F)"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-left-right" inert></i>
+  </button>
+  <button
+    type="button"
+    class="control-icon"
+    data-action="flipV"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.FlipV'}} (G)"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-up-down" inert></i>
+  </button>
+</div>
+
+<div class="col middle">
+  <div class="pp-prefab-hud__badge">
+    {{#if locked}}<i class="fa-solid fa-lock"></i>{{/if}}
+    <span>{{label}}</span>
+    <span class="pp-prefab-hud__count">({{memberCount}})</span>
+  </div>
+</div>
+
+<div class="col right">
+  <button
+    type="button"
+    class="control-icon {{lockedClass}}"
+    data-action="toggleLock"
+    data-tooltip aria-label="{{lockTooltip}}"
+  >
+    <i class="fa-solid {{#if locked}}fa-lock{{else}}fa-lock-open{{/if}}" inert></i>
+  </button>
+  <button
+    type="button"
+    class="control-icon"
+    data-action="duplicate"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.Duplicate'}}"
+  >
+    <i class="fa-solid fa-copy" inert></i>
+  </button>
+  {{#if single}}
+  <button
+    type="button"
+    class="control-icon"
+    data-action="saveBack"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.SaveBack'}}"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-floppy-disk" inert></i>
+  </button>
+  {{/if}}
+  <button
+    type="button"
+    class="control-icon"
+    data-action="unlink"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Instance.Unlink'}}"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-link-slash" inert></i>
+  </button>
+  <button
+    type="button"
+    class="control-icon pp-hud-danger"
+    data-action="deleteInstance"
+    data-tooltip aria-label="{{localize 'PP_PREFABS.Common.Delete'}} (Del)"
+    {{#if locked}}disabled{{/if}}
+  >
+    <i class="fa-solid fa-trash" inert></i>
+  </button>
+</div>

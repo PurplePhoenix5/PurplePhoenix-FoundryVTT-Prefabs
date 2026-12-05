@@ -1,0 +1,79 @@
+<div class="pp-studio-bar">
+  <div class="pp-studio-bar__left">
+    <span class="pp-studio-badge">
+      <i class="pp-icon-blueprint-pen"></i>
+      {{localize "PP_PREFABS.Studio.Badge"}}
+    </span>
+    <input
+      type="text"
+      name="prefabName"
+      class="pp-studio-name-input"
+      value="{{name}}"
+      placeholder="{{localize 'PP_PREFABS.Studio.NamePlaceholder'}}"
+    />
+    <span class="pp-studio-player-hint" data-tooltip="{{localize 'PP_PREFABS.Studio.PlayersHintTooltip'}}">
+      <i class="fa-solid fa-eye-slash"></i>
+      {{localize "PP_PREFABS.Studio.PlayersSee" scene=activeSceneName}}
+    </span>
+  </div>
+
+  <div class="pp-studio-bar__actions">
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#if darkPreview}}is-active{{/if}}"
+      data-action="toggleDarkness"
+      data-tooltip="{{localize 'PP_PREFABS.Studio.ToggleDarknessTooltip'}}"
+    >
+      <i class="fa-solid {{#if darkPreview}}fa-moon{{else}}fa-sun{{/if}}"></i>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#if pickingAnchor}}is-active{{/if}}"
+      data-action="pickAnchor"
+      data-tooltip="{{localize 'PP_PREFABS.Studio.PickAnchorTooltip'}}"
+    >
+      <i class="fa-solid fa-crosshairs"></i>
+      <span>{{localize "PP_PREFABS.Studio.SetAnchor"}}</span>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost"
+      data-action="centerAnchor"
+      data-tooltip="{{localize 'PP_PREFABS.Studio.CenterAnchorTooltip'}}"
+    >
+      <i class="fa-solid fa-arrows-to-dot"></i>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost"
+      data-action="captureThumb"
+      data-tooltip="{{localize 'PP_PREFABS.Studio.CaptureThumbTooltip'}}"
+    >
+      <i class="fa-solid fa-camera"></i>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#if inspectorOpen}}is-active{{/if}}"
+      data-action="toggleInspector"
+      data-tooltip="{{localize 'PP_PREFABS.Studio.ToggleInspectorTooltip'}}"
+    >
+      <i class="fa-solid fa-clipboard-list"></i>
+    </button>
+
+    <span class="pp-studio-divider"></span>
+
+    <button type="button" class="pp-btn pp-btn--secondary" data-action="cancelStudio">
+      <i class="fa-solid fa-xmark"></i>
+      <span>{{localize "PP_PREFABS.Common.Cancel"}}</span>
+    </button>
+
+    <button type="button" class="pp-btn pp-btn--primary" data-action="saveStudio">
+      <i class="fa-solid fa-floppy-disk"></i>
+      <span>{{localize "PP_PREFABS.Studio.SaveAndReturn"}}</span>
+    </button>
+  </div>
+</div>

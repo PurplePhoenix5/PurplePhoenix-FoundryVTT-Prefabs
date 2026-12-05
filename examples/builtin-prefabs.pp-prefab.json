@@ -1,0 +1,2108 @@
+{
+  "format": "pp-prefabs",
+  "schemaVersion": 1,
+  "moduleVersion": "1.0.0",
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "prefabs": [
+    {
+      "schemaVersion": 1,
+      "id": "pf_builtin_eastern_house",
+      "name": "Kleines Östliches Haus (2 Etagen)",
+      "description": "Voll ausgestattetes 2-Etagen-Haus (EG & OG): Zugeschnittene transparente Karten-Tiles, Wände, Fenster & 5 Türen, dezente warme Lichter, 3 D&D-2024-SRD-Commoner-Tokens, Außen-Schloss-Tile (ver-/entriegelt alle Türen per Tagger+MATT) sowie Innen- & Außentreppen hoch/runter (dreh- & spiegelbar).",
+      "category": "Gebäude",
+      "tags": [
+        "haus",
+        "gebäude",
+        "2-etagen",
+        "matt",
+        "tagger",
+        "treppen",
+        "türen",
+        "commoner",
+        "beispiel"
+      ],
+      "thumbnail": "modules/pp-prefabs/assets/prefabs/eastern-house/thumbnail.webp",
+      "grid": {
+        "size": 100,
+        "distance": 5,
+        "units": "ft",
+        "type": 1
+      },
+      "bounds": {
+        "minX": -1200,
+        "minY": -700,
+        "maxX": 1100,
+        "maxY": 800,
+        "width": 2300,
+        "height": 1500
+      },
+      "defaultSnap": "grid",
+      "levels": [
+        {
+          "localId": "L0",
+          "name": "Ground",
+          "elevationBottom": 0,
+          "elevationTop": 10,
+          "sort": 0
+        }
+      ],
+      "documents": {
+        "tiles": [
+          {
+            "localId": "tile_ground",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Erdgeschoss (Small Eastern House)",
+              "x": -650,
+              "y": 50,
+              "width": 1100,
+              "height": 1500,
+              "rotation": 0,
+              "alpha": 1,
+              "sort": 0,
+              "texture": {
+                "src": "modules/pp-prefabs/assets/prefabs/eastern-house/ground-floor.webp",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "fill",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_top",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Obergeschoss (Small Eastern House)",
+              "x": 600,
+              "y": 50,
+              "width": 1000,
+              "height": 1500,
+              "rotation": 0,
+              "alpha": 1,
+              "sort": 0,
+              "texture": {
+                "src": "modules/pp-prefabs/assets/prefabs/eastern-house/top-floor.webp",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "fill",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_lock_switch",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Tür-Schloss (Alle Türen ver-/entriegeln)",
+              "x": -150,
+              "y": 650,
+              "width": 84,
+              "height": 84,
+              "rotation": 0,
+              "alpha": 1,
+              "sort": 30,
+              "texture": {
+                "src": "modules/pp-prefabs/assets/icons/lock-unlocked.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "monks-active-tiles": {
+                  "active": true,
+                  "record": false,
+                  "restriction": "all",
+                  "controlled": "all",
+                  "trigger": [
+                    "click"
+                  ],
+                  "allowpaused": true,
+                  "usealpha": false,
+                  "pointer": true,
+                  "vision": false,
+                  "pertoken": false,
+                  "minrequired": 0,
+                  "chance": 100,
+                  "fileindex": 0,
+                  "files": [
+                    {
+                      "id": "ppLockImgOpen001",
+                      "name": "modules/pp-prefabs/assets/icons/lock-unlocked.svg",
+                      "selected": true
+                    },
+                    {
+                      "id": "ppLockImgLock002",
+                      "name": "modules/pp-prefabs/assets/icons/lock-locked.svg",
+                      "selected": false
+                    }
+                  ],
+                  "variables": {
+                    "locked": 0
+                  },
+                  "actions": [
+                    {
+                      "action": "checkvariable",
+                      "id": "ehLockChk0000001",
+                      "data": {
+                        "entity": {
+                          "id": "tile",
+                          "name": "This Tile"
+                        },
+                        "type": "all",
+                        "name": "locked",
+                        "value": "== 1",
+                        "fail": "do_lock"
+                      }
+                    },
+                    {
+                      "action": "changedoor",
+                      "id": "ehUnlockDr000002",
+                      "data": {
+                        "entity": {
+                          "id": "tagger:{{pp-tag:eastern-doors}}",
+                          "match": "any",
+                          "name": "Alle Haus-Türen"
+                        },
+                        "type": "nothing",
+                        "state": "CLOSED",
+                        "movement": "nothing",
+                        "light": "nothing",
+                        "sight": "nothing",
+                        "sound": "nothing"
+                      }
+                    },
+                    {
+                      "action": "setvariable",
+                      "id": "ehUnlockVar00003",
+                      "data": {
+                        "entity": {
+                          "id": "tile",
+                          "name": "This Tile"
+                        },
+                        "name": "locked",
+                        "value": "0"
+                      }
+                    },
+                    {
+                      "action": "tileimage",
+                      "id": "ehUnlockImg00004",
+                      "data": {
+                        "entity": {
+                          "id": "tile",
+                          "name": "This Tile"
+                        },
+                        "select": "first",
+                        "transition": "none"
+                      }
+                    },
+                    {
+                      "action": "playsound",
+                      "id": "ehUnlockSnd00005",
+                      "data": {
+                        "audiofile": "sounds/lock.wav",
+                        "audiofor": "all",
+                        "volume": 0.6,
+                        "loop": false
+                      }
+                    },
+                    {
+                      "action": "notification",
+                      "id": "ehUnlockNot00006",
+                      "data": {
+                        "text": "Östliches Haus: Alle Türen entriegelt",
+                        "type": "info",
+                        "showto": "trigger"
+                      }
+                    },
+                    {
+                      "action": "stop",
+                      "id": "ehUnlockStp00007",
+                      "data": {
+                        "entity": {
+                          "id": "tile",
+                          "name": "This Tile"
+                        }
+                      }
+                    },
+                    {
+                      "action": "anchor",
+                      "id": "ehLockAnc0000008",
+                      "data": {
+                        "tag": "do_lock",
+                        "stop": false
+                      }
+                    },
+                    {
+                      "action": "changedoor",
+                      "id": "ehLockDr00000009",
+                      "data": {
+                        "entity": {
+                          "id": "tagger:{{pp-tag:eastern-doors}}",
+                          "match": "any",
+                          "name": "Alle Haus-Türen"
+                        },
+                        "type": "nothing",
+                        "state": "LOCKED",
+                        "movement": "nothing",
+                        "light": "nothing",
+                        "sight": "nothing",
+                        "sound": "nothing"
+                      }
+                    },
+                    {
+                      "action": "setvariable",
+                      "id": "ehLockVar0000010",
+                      "data": {
+                        "entity": {
+                          "id": "tile",
+                          "name": "This Tile"
+                        },
+                        "name": "locked",
+                        "value": "1"
+                      }
+                    },
+                    {
+                      "action": "tileimage",
+                      "id": "ehLockImg0000011",
+                      "data": {
+                        "entity": {
+                          "id": "tile",
+                          "name": "This Tile"
+                        },
+                        "select": "last",
+                        "transition": "none"
+                      }
+                    },
+                    {
+                      "action": "playsound",
+                      "id": "ehLockSnd0000012",
+                      "data": {
+                        "audiofile": "sounds/lock.wav",
+                        "audiofor": "all",
+                        "volume": 0.6,
+                        "loop": false
+                      }
+                    },
+                    {
+                      "action": "notification",
+                      "id": "ehLockNot0000013",
+                      "data": {
+                        "text": "Östliches Haus: Alle Türen verriegelt",
+                        "type": "warning",
+                        "showto": "trigger"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_stairs_int_up",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Innentreppe Hoch (EG → OG)",
+              "x": -250,
+              "y": 75,
+              "width": 80,
+              "height": 80,
+              "rotation": 0,
+              "alpha": 0.25,
+              "hidden": true,
+              "sort": 20,
+              "texture": {
+                "src": "icons/svg/stairs.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#e6b84c",
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "monks-active-tiles": {
+                  "active": true,
+                  "record": false,
+                  "restriction": "all",
+                  "controlled": "all",
+                  "trigger": [
+                    "manual"
+                  ],
+                  "allowpaused": true,
+                  "usealpha": false,
+                  "pointer": false,
+                  "vision": false,
+                  "pertoken": false,
+                  "minrequired": 0,
+                  "chance": 100,
+                  "actions": [
+                    {
+                      "action": "teleport",
+                      "id": "ehTeleIntUp00001",
+                      "data": {
+                        "entity": {
+                          "id": "token",
+                          "name": "Triggering Token"
+                        },
+                        "location": {
+                          "id": "tagger:{{pp-tag:eastern-land-int-top}}",
+                          "match": "any",
+                          "name": "OG Innentreppe"
+                        },
+                        "position": "center",
+                        "remotesnap": true,
+                        "avoidtokens": true,
+                        "animatepan": true,
+                        "triggerremote": false,
+                        "deletesource": false,
+                        "preservesettings": true
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_stairs_int_down",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Innentreppe Runter (OG → EG)",
+              "x": 950,
+              "y": 75,
+              "width": 80,
+              "height": 80,
+              "rotation": 0,
+              "alpha": 0.25,
+              "hidden": true,
+              "sort": 20,
+              "texture": {
+                "src": "icons/svg/stairs.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#e6b84c",
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "monks-active-tiles": {
+                  "active": true,
+                  "record": false,
+                  "restriction": "all",
+                  "controlled": "all",
+                  "trigger": [
+                    "manual"
+                  ],
+                  "allowpaused": true,
+                  "usealpha": false,
+                  "pointer": false,
+                  "vision": false,
+                  "pertoken": false,
+                  "minrequired": 0,
+                  "chance": 100,
+                  "actions": [
+                    {
+                      "action": "teleport",
+                      "id": "ehTeleIntDn00002",
+                      "data": {
+                        "entity": {
+                          "id": "token",
+                          "name": "Triggering Token"
+                        },
+                        "location": {
+                          "id": "tagger:{{pp-tag:eastern-land-int-gf}}",
+                          "match": "any",
+                          "name": "EG Innentreppe"
+                        },
+                        "position": "center",
+                        "remotesnap": true,
+                        "avoidtokens": true,
+                        "animatepan": true,
+                        "triggerremote": false,
+                        "deletesource": false,
+                        "preservesettings": true
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_land_int_top",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Ziel: OG Innentreppe",
+              "x": 850,
+              "y": 150,
+              "width": 4,
+              "height": 4,
+              "rotation": 0,
+              "alpha": 0,
+              "hidden": true,
+              "sort": 1,
+              "texture": {
+                "src": "icons/svg/circle.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "fill",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-land-int-top}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_land_int_gf",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Ziel: EG Innentreppe",
+              "x": -250,
+              "y": -50,
+              "width": 4,
+              "height": 4,
+              "rotation": 0,
+              "alpha": 0,
+              "hidden": true,
+              "sort": 1,
+              "texture": {
+                "src": "icons/svg/circle.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "fill",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-land-int-gf}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_stairs_ext_up",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Außentreppe Hoch (EG → Balkon)",
+              "x": -1075,
+              "y": -140,
+              "width": 80,
+              "height": 80,
+              "rotation": 0,
+              "alpha": 0.25,
+              "hidden": true,
+              "sort": 20,
+              "texture": {
+                "src": "icons/svg/stairs.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#e6b84c",
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "monks-active-tiles": {
+                  "active": true,
+                  "record": false,
+                  "restriction": "all",
+                  "controlled": "all",
+                  "trigger": [
+                    "manual"
+                  ],
+                  "allowpaused": true,
+                  "usealpha": false,
+                  "pointer": false,
+                  "vision": false,
+                  "pertoken": false,
+                  "minrequired": 0,
+                  "chance": 100,
+                  "actions": [
+                    {
+                      "action": "teleport",
+                      "id": "ehTeleExtUp00003",
+                      "data": {
+                        "entity": {
+                          "id": "token",
+                          "name": "Triggering Token"
+                        },
+                        "location": {
+                          "id": "tagger:{{pp-tag:eastern-land-ext-top}}",
+                          "match": "any",
+                          "name": "OG Balkon"
+                        },
+                        "position": "center",
+                        "remotesnap": true,
+                        "avoidtokens": true,
+                        "animatepan": true,
+                        "triggerremote": false,
+                        "deletesource": false,
+                        "preservesettings": true
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_stairs_ext_down",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Außentreppe Runter (Balkon → EG)",
+              "x": 150,
+              "y": -140,
+              "width": 80,
+              "height": 80,
+              "rotation": 0,
+              "alpha": 0.25,
+              "hidden": true,
+              "sort": 20,
+              "texture": {
+                "src": "icons/svg/stairs.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#e6b84c",
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "monks-active-tiles": {
+                  "active": true,
+                  "record": false,
+                  "restriction": "all",
+                  "controlled": "all",
+                  "trigger": [
+                    "manual"
+                  ],
+                  "allowpaused": true,
+                  "usealpha": false,
+                  "pointer": false,
+                  "vision": false,
+                  "pertoken": false,
+                  "minrequired": 0,
+                  "chance": 100,
+                  "actions": [
+                    {
+                      "action": "teleport",
+                      "id": "ehTeleExtDn00004",
+                      "data": {
+                        "entity": {
+                          "id": "token",
+                          "name": "Triggering Token"
+                        },
+                        "location": {
+                          "id": "tagger:{{pp-tag:eastern-land-ext-gf}}",
+                          "match": "any",
+                          "name": "EG Hof"
+                        },
+                        "position": "center",
+                        "remotesnap": true,
+                        "avoidtokens": true,
+                        "animatepan": true,
+                        "triggerremote": false,
+                        "deletesource": false,
+                        "preservesettings": true
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_land_ext_top",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Ziel: OG Balkon",
+              "x": 250,
+              "y": 50,
+              "width": 4,
+              "height": 4,
+              "rotation": 0,
+              "alpha": 0,
+              "hidden": true,
+              "sort": 1,
+              "texture": {
+                "src": "icons/svg/circle.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "fill",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-land-ext-top}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "tile_land_ext_gf",
+            "elevationOffset": 0,
+            "data": {
+              "name": "Ziel: EG Außentreppe",
+              "x": -1150,
+              "y": 50,
+              "width": 4,
+              "height": 4,
+              "rotation": 0,
+              "alpha": 0,
+              "hidden": true,
+              "sort": 1,
+              "texture": {
+                "src": "icons/svg/circle.svg",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "fill",
+                "scaleX": 1,
+                "scaleY": 1,
+                "alphaThreshold": 0.5
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-land-ext-gf}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          }
+        ],
+        "walls": [
+          {
+            "localId": "wall_1",
+            "data": {
+              "c": [
+                -800,
+                -600,
+                -600,
+                -600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_2",
+            "data": {
+              "c": [
+                -600,
+                -600,
+                -400,
+                -600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_3",
+            "data": {
+              "c": [
+                -400,
+                -600,
+                -200,
+                -600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_4",
+            "data": {
+              "c": [
+                -200,
+                -600,
+                -200,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_5",
+            "data": {
+              "c": [
+                -200,
+                -200,
+                -200,
+                200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_6",
+            "data": {
+              "c": [
+                -200,
+                200,
+                -200,
+                600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_7",
+            "data": {
+              "c": [
+                -800,
+                -600,
+                -800,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_8",
+            "data": {
+              "c": [
+                -800,
+                -200,
+                -800,
+                200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_9",
+            "data": {
+              "c": [
+                -800,
+                200,
+                -800,
+                600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_10",
+            "data": {
+              "c": [
+                -800,
+                600,
+                -600,
+                600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_11",
+            "data": {
+              "c": [
+                -600,
+                600,
+                -400,
+                600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 1,
+              "ds": 0,
+              "animation": {
+                "type": "swing",
+                "direction": 1,
+                "flip": false,
+                "strength": 1,
+                "duration": 400
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-doors}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_12",
+            "data": {
+              "c": [
+                -400,
+                600,
+                -200,
+                600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_13",
+            "data": {
+              "c": [
+                -800,
+                -200,
+                -600,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 1,
+              "ds": 0,
+              "animation": {
+                "type": "swing",
+                "direction": 1,
+                "flip": false,
+                "strength": 1,
+                "duration": 400
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-doors}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_14",
+            "data": {
+              "c": [
+                -400,
+                -200,
+                -200,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_15",
+            "data": {
+              "c": [
+                -800,
+                200,
+                -600,
+                200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_16",
+            "data": {
+              "c": [
+                -400,
+                200,
+                -200,
+                200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_17",
+            "data": {
+              "c": [
+                -300,
+                0,
+                -300,
+                200
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 0,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_18",
+            "data": {
+              "c": [
+                400,
+                -600,
+                500,
+                -600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_19",
+            "data": {
+              "c": [
+                500,
+                -600,
+                600,
+                -600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_20",
+            "data": {
+              "c": [
+                600,
+                -600,
+                800,
+                -600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_21",
+            "data": {
+              "c": [
+                800,
+                -600,
+                900,
+                -600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_22",
+            "data": {
+              "c": [
+                900,
+                -600,
+                1000,
+                -600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_23",
+            "data": {
+              "c": [
+                1000,
+                -600,
+                1000,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_24",
+            "data": {
+              "c": [
+                1000,
+                -200,
+                1000,
+                200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_25",
+            "data": {
+              "c": [
+                1000,
+                200,
+                1000,
+                600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_26",
+            "data": {
+              "c": [
+                400,
+                -600,
+                400,
+                0
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_27",
+            "data": {
+              "c": [
+                400,
+                0,
+                400,
+                200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 1,
+              "ds": 0,
+              "animation": {
+                "type": "swing",
+                "direction": 1,
+                "flip": false,
+                "strength": 1,
+                "duration": 400
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-doors}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_28",
+            "data": {
+              "c": [
+                400,
+                200,
+                400,
+                600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_29",
+            "data": {
+              "c": [
+                400,
+                600,
+                600,
+                600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_30",
+            "data": {
+              "c": [
+                600,
+                600,
+                800,
+                600
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_31",
+            "data": {
+              "c": [
+                800,
+                600,
+                1000,
+                600
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 10,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_32",
+            "data": {
+              "c": [
+                700,
+                -600,
+                700,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_33",
+            "data": {
+              "c": [
+                400,
+                -200,
+                550,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_34",
+            "data": {
+              "c": [
+                550,
+                -200,
+                650,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 1,
+              "ds": 0,
+              "animation": {
+                "type": "swing",
+                "direction": 1,
+                "flip": false,
+                "strength": 1,
+                "duration": 400
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-doors}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_35",
+            "data": {
+              "c": [
+                650,
+                -200,
+                750,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_36",
+            "data": {
+              "c": [
+                750,
+                -200,
+                850,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 1,
+              "ds": 0,
+              "animation": {
+                "type": "swing",
+                "direction": 1,
+                "flip": false,
+                "strength": 1,
+                "duration": 400
+              },
+              "flags": {
+                "tagger": {
+                  "tags": [
+                    "{{pp-tag:eastern-doors}}"
+                  ]
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_37",
+            "data": {
+              "c": [
+                850,
+                -200,
+                1000,
+                -200
+              ],
+              "move": 20,
+              "sight": 20,
+              "light": 20,
+              "sound": 20,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_38",
+            "data": {
+              "c": [
+                400,
+                200,
+                1000,
+                200
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 0,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_39",
+            "data": {
+              "c": [
+                900,
+                0,
+                900,
+                100
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 0,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_40",
+            "data": {
+              "c": [
+                200,
+                -200,
+                400,
+                -200
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 0,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_41",
+            "data": {
+              "c": [
+                200,
+                200,
+                400,
+                200
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 0,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "wall_42",
+            "data": {
+              "c": [
+                200,
+                -50,
+                200,
+                200
+              ],
+              "move": 20,
+              "sight": 0,
+              "light": 0,
+              "sound": 0,
+              "dir": 0,
+              "door": 0,
+              "ds": 0
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          }
+        ],
+        "lights": [
+          {
+            "localId": "light_gf_dining",
+            "elevationOffset": 0,
+            "data": {
+              "x": -500,
+              "y": -400,
+              "rotation": 0,
+              "walls": true,
+              "vision": false,
+              "config": {
+                "negative": false,
+                "bright": 10,
+                "dim": 22,
+                "angle": 360,
+                "color": "#ffe4be",
+                "coloration": 1,
+                "alpha": 0.15,
+                "attenuation": 0.65,
+                "luminosity": 0.24,
+                "saturation": 0,
+                "contrast": 0,
+                "shadows": 0,
+                "animation": {
+                  "type": null,
+                  "speed": 2,
+                  "intensity": 2,
+                  "reverse": false
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "light_gf_sw_lantern",
+            "elevationOffset": 0,
+            "data": {
+              "x": -670,
+              "y": 450,
+              "rotation": 0,
+              "walls": true,
+              "vision": false,
+              "config": {
+                "negative": false,
+                "bright": 10,
+                "dim": 20,
+                "angle": 360,
+                "color": "#ffdca8",
+                "coloration": 1,
+                "alpha": 0.15,
+                "attenuation": 0.65,
+                "luminosity": 0.24,
+                "saturation": 0,
+                "contrast": 0,
+                "shadows": 0,
+                "animation": {
+                  "type": "torch",
+                  "speed": 2,
+                  "intensity": 2,
+                  "reverse": false
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "light_gf_se_brazier",
+            "elevationOffset": 0,
+            "data": {
+              "x": -300,
+              "y": 400,
+              "rotation": 0,
+              "walls": true,
+              "vision": false,
+              "config": {
+                "negative": false,
+                "bright": 8,
+                "dim": 18,
+                "angle": 360,
+                "color": "#ffd49e",
+                "coloration": 1,
+                "alpha": 0.14,
+                "attenuation": 0.65,
+                "luminosity": 0.22,
+                "saturation": 0,
+                "contrast": 0,
+                "shadows": 0,
+                "animation": {
+                  "type": "flame",
+                  "speed": 2,
+                  "intensity": 2,
+                  "reverse": false
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "light_tf_hall",
+            "elevationOffset": 0,
+            "data": {
+              "x": 700,
+              "y": 0,
+              "rotation": 0,
+              "walls": true,
+              "vision": false,
+              "config": {
+                "negative": false,
+                "bright": 12,
+                "dim": 24,
+                "angle": 360,
+                "color": "#ffe4be",
+                "coloration": 1,
+                "alpha": 0.14,
+                "attenuation": 0.65,
+                "luminosity": 0.22,
+                "saturation": 0,
+                "contrast": 0,
+                "shadows": 0,
+                "animation": {
+                  "type": null,
+                  "speed": 2,
+                  "intensity": 2,
+                  "reverse": false
+                }
+              }
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          }
+        ],
+        "sounds": [],
+        "tokens": [
+          {
+            "localId": "token_host",
+            "elevationOffset": 0,
+            "actorMeta": {
+              "actorId": null,
+              "compendiumUuid": "Compendium.dnd5e.actors24.Actor.mmCommoner000000",
+              "actorName": "Commoner"
+            },
+            "data": {
+              "name": "Hausbesitzer (Commoner)",
+              "x": -700,
+              "y": -400,
+              "width": 1,
+              "height": 1,
+              "rotation": 270,
+              "lockRotation": false,
+              "actorId": null,
+              "actorLink": false,
+              "disposition": 0,
+              "displayName": 20,
+              "displayBars": 20,
+              "texture": {
+                "src": "systems/dnd5e/tokens/humanoid/Commoner.webp",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#ffffff",
+                "alphaThreshold": 0.75
+              }
+            },
+            "levelRef": "L0"
+          },
+          {
+            "localId": "token_resident",
+            "elevationOffset": 0,
+            "actorMeta": {
+              "actorId": null,
+              "compendiumUuid": "Compendium.dnd5e.actors24.Actor.mmCommoner000000",
+              "actorName": "Commoner"
+            },
+            "data": {
+              "name": "Bewohnerin (Commoner)",
+              "x": -600,
+              "y": 0,
+              "width": 1,
+              "height": 1,
+              "rotation": 270,
+              "lockRotation": false,
+              "actorId": null,
+              "actorLink": false,
+              "disposition": 0,
+              "displayName": 20,
+              "displayBars": 20,
+              "texture": {
+                "src": "systems/dnd5e/tokens/humanoid/Commoner.webp",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#ffffff",
+                "alphaThreshold": 0.75
+              }
+            },
+            "levelRef": "L0"
+          },
+          {
+            "localId": "token_guest",
+            "elevationOffset": 0,
+            "actorMeta": {
+              "actorId": null,
+              "compendiumUuid": "Compendium.dnd5e.actors24.Actor.mmCommoner000000",
+              "actorName": "Commoner"
+            },
+            "data": {
+              "name": "Hausgast (Commoner)",
+              "x": 600,
+              "y": -100,
+              "width": 1,
+              "height": 1,
+              "rotation": 0,
+              "lockRotation": false,
+              "actorId": null,
+              "actorLink": false,
+              "disposition": 0,
+              "displayName": 20,
+              "displayBars": 20,
+              "texture": {
+                "src": "systems/dnd5e/tokens/humanoid/Commoner.webp",
+                "anchorX": 0.5,
+                "anchorY": 0.5,
+                "fit": "contain",
+                "scaleX": 1,
+                "scaleY": 1,
+                "tint": "#ffffff",
+                "alphaThreshold": 0.75
+              }
+            },
+            "levelRef": "L0"
+          }
+        ],
+        "regions": [
+          {
+            "localId": "region_stairs_int_up",
+            "elevationBottomOffset": 0,
+            "elevationTopOffset": 10,
+            "data": {
+              "name": "Innentreppe (EG → OG)",
+              "color": "#d4b97c",
+              "shapes": [
+                {
+                  "type": "rectangle",
+                  "x": -300,
+                  "y": 0,
+                  "width": 100,
+                  "height": 180,
+                  "anchorX": 0,
+                  "anchorY": 0,
+                  "rotation": 0,
+                  "hole": false
+                }
+              ],
+              "behaviors": [
+                {
+                  "name": "Trigger Innentreppe (EG → OG)",
+                  "type": "monks-active-tiles.triggerTile",
+                  "disabled": false,
+                  "system": {
+                    "events": [
+                      "tokenEnter"
+                    ],
+                    "uuid": "{{pp-ref:tile_stairs_int_up}}",
+                    "usetiletrigger": true
+                  }
+                }
+              ]
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "region_stairs_int_down",
+            "elevationBottomOffset": 0,
+            "elevationTopOffset": 10,
+            "data": {
+              "name": "Innentreppe (OG → EG)",
+              "color": "#d4b97c",
+              "shapes": [
+                {
+                  "type": "rectangle",
+                  "x": 900,
+                  "y": 0,
+                  "width": 100,
+                  "height": 180,
+                  "anchorX": 0,
+                  "anchorY": 0,
+                  "rotation": 0,
+                  "hole": false
+                }
+              ],
+              "behaviors": [
+                {
+                  "name": "Trigger Innentreppe (OG → EG)",
+                  "type": "monks-active-tiles.triggerTile",
+                  "disabled": false,
+                  "system": {
+                    "events": [
+                      "tokenEnter"
+                    ],
+                    "uuid": "{{pp-ref:tile_stairs_int_down}}",
+                    "usetiletrigger": true
+                  }
+                }
+              ]
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "region_stairs_ext_up",
+            "elevationBottomOffset": 0,
+            "elevationTopOffset": 10,
+            "data": {
+              "name": "Außentreppe (EG → Balkon)",
+              "color": "#86efac",
+              "shapes": [
+                {
+                  "type": "rectangle",
+                  "x": -1150,
+                  "y": -200,
+                  "width": 150,
+                  "height": 120,
+                  "anchorX": 0,
+                  "anchorY": 0,
+                  "rotation": 0,
+                  "hole": false
+                }
+              ],
+              "behaviors": [
+                {
+                  "name": "Trigger Außentreppe (EG → Balkon)",
+                  "type": "monks-active-tiles.triggerTile",
+                  "disabled": false,
+                  "system": {
+                    "events": [
+                      "tokenEnter"
+                    ],
+                    "uuid": "{{pp-ref:tile_stairs_ext_up}}",
+                    "usetiletrigger": true
+                  }
+                }
+              ]
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          },
+          {
+            "localId": "region_stairs_ext_down",
+            "elevationBottomOffset": 0,
+            "elevationTopOffset": 10,
+            "data": {
+              "name": "Außentreppe (Balkon → EG)",
+              "color": "#86efac",
+              "shapes": [
+                {
+                  "type": "rectangle",
+                  "x": 100,
+                  "y": -200,
+                  "width": 100,
+                  "height": 120,
+                  "anchorX": 0,
+                  "anchorY": 0,
+                  "rotation": 0,
+                  "hole": false
+                }
+              ],
+              "behaviors": [
+                {
+                  "name": "Trigger Außentreppe (Balkon → EG)",
+                  "type": "monks-active-tiles.triggerTile",
+                  "disabled": false,
+                  "system": {
+                    "events": [
+                      "tokenEnter"
+                    ],
+                    "uuid": "{{pp-ref:tile_stairs_ext_down}}",
+                    "usetiletrigger": true
+                  }
+                }
+              ]
+            },
+            "levelRefs": [
+              "L0"
+            ]
+          }
+        ]
+      },
+      "moduleData": {},
+      "stats": {
+        "tiles": 11,
+        "walls": 42,
+        "lights": 4,
+        "sounds": 0,
+        "tokens": 3,
+        "regions": 4,
+        "total": 64,
+        "hasFaNexus": false,
+        "hasMatt": true,
+        "hasOverhead": false
+      },
+      "createdAt": 1768478400000,
+      "updatedAt": 1768478400000,
+      "moduleVersion": "1.0.0"
+    }
+  ]
+}

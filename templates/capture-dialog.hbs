@@ -1,0 +1,82 @@
+<div class="pp-dialog-body">
+  <div class="pp-form-stack">
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.Name"}}</span>
+      <input type="text" name="name" value="{{name}}" required />
+    </label>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+      <label class="pp-field">
+        <span>{{localize "PP_PREFABS.Fields.Category"}}</span>
+        <select name="category">
+          {{#each categoryOptions}}
+          <option value="{{this.value}}" {{#if (eq this.value ../category)}}selected{{/if}}>{{this.label}}</option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label class="pp-field">
+        <span>{{localize "PP_PREFABS.Capture.AnchorMode"}}</span>
+        <select name="anchorMode">
+          <option value="center" {{#if (eq anchorMode "center")}}selected{{/if}}>{{localize "PP_PREFABS.Capture.AnchorCenter"}}</option>
+          <option value="topLeft" {{#if (eq anchorMode "topLeft")}}selected{{/if}}>{{localize "PP_PREFABS.Capture.AnchorTopLeft"}}</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.Tags"}}</span>
+      <input type="text" name="tags" value="{{tags}}" placeholder="{{localize 'PP_PREFABS.Fields.TagsPlaceholder'}}" />
+    </label>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.Description"}}</span>
+      <textarea name="description" rows="2" placeholder="{{localize 'PP_PREFABS.Fields.DescriptionPlaceholder'}}">{{description}}</textarea>
+    </label>
+  </div>
+
+  <div class="pp-inspector__section">
+    <div class="pp-inspector__header">
+      <span>{{localize "PP_PREFABS.Capture.IncludedTypes"}}</span>
+      <span class="pp-mono pp-muted">{{totalSelected}} {{localize "PP_PREFABS.Common.Objects"}}</span>
+    </div>
+    <div class="pp-capture-types">
+      {{#each typeChips}}
+      <label class="pp-capture-type-chip {{#if this.disabled}}is-empty{{/if}}">
+        <input type="checkbox" name="typeToggle" value="{{this.key}}" {{#if this.checked}}checked{{/if}} {{#if this.disabled}}disabled{{/if}} />
+        <span>{{this.label}} ({{this.count}})</span>
+      </label>
+      {{/each}}
+    </div>
+  </div>
+
+  {{#if integrityItems.length}}
+  <div class="pp-inspector__section">
+    <div class="pp-inspector__header">
+      <span>{{localize "PP_PREFABS.Studio.IntegrityTitle"}}</span>
+    </div>
+    <ul class="pp-integrity-list">
+      {{#each integrityItems}}
+      <li class="pp-integrity-item is-{{this.level}}">
+        <i class="{{this.icon}}"></i>
+        <span>{{this.text}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/if}}
+
+  <footer class="pp-dialog-footer">
+    <button type="button" class="pp-btn pp-btn--secondary" data-action="cancelDialog">
+      {{localize "PP_PREFABS.Common.Cancel"}}
+    </button>
+    <button type="button" class="pp-btn pp-btn--ghost" data-action="openInStudio">
+      <i class="pp-icon-blueprint-pen"></i>
+      <span>{{localize "PP_PREFABS.Capture.OpenInStudio"}}</span>
+    </button>
+    <button type="button" class="pp-btn pp-btn--primary" data-action="saveDirect">
+      <i class="fa-solid fa-floppy-disk"></i>
+      <span>{{localize "PP_PREFABS.Capture.SaveDirect"}}</span>
+    </button>
+  </footer>
+</div>

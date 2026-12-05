@@ -1,0 +1,62 @@
+{
+  "id": "pp-prefabs",
+  "title": "PurplePhoenix Prefabs",
+  "description": "Beginner-friendly, deep Prefab & Blueprint Studio and unified Prefabs & FA Nexus Browser for Foundry VTT v14: bundle Tiles (including overhead roofs and FA Nexus assets), Walls, AmbientLights, AmbientSounds, Tokens (with automatic Compendium Actor resolution), and Regions (with Monk's Active Tile Triggers UUID/coordinate remapping and automatic Tagger per-instance scoping) into reusable visual prefabs with a hidden Studio workbench, live ghost-preview stamping, Right-Click Instance HUD, and a built-in 2-floor showcase prefab.",
+  "authors": [
+    {
+      "name": "PurplePhoenix",
+      "url": "https://github.com/PurplePhoenix5"
+    }
+  ],
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.370",
+    "maximum": "14"
+  },
+  "persistentStorage": true,
+  "relationships": {
+    "recommends": [
+      {
+        "id": "fa-nexus",
+        "type": "module",
+        "compatibility": {}
+      },
+      {
+        "id": "monks-active-tiles",
+        "type": "module",
+        "compatibility": {}
+      },
+      {
+        "id": "tagger",
+        "type": "module",
+        "compatibility": {}
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/pp-prefabs.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ],
+  "url": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs",
+  "readme": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs/blob/main/README.md",
+  "changelog": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs/blob/main/CHANGELOG.md",
+  "bugs": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs/issues",
+  "license": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs/blob/main/LICENSE",
+  "manifest": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs/releases/latest/download/module.json",
+  "download": "https://github.com/PurplePhoenix5/PurplePhoenix-FoundryVTT-Prefabs/releases/latest/download/pp-prefabs.zip"
+}

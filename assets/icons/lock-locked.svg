@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#451c1f"/>
+      <stop offset="100%" stop-color="#1e0d0f"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5d484"/>
+      <stop offset="100%" stop-color="#a87c32"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="url(#bg)" stroke="url(#gold)" stroke-width="6"/>
+  <circle cx="64" cy="64" r="47" fill="none" stroke="#f87171" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Closed shackle -->
+  <path d="M46 58 V42 C46 31 54 23 64 23 C74 23 82 31 82 42 V58" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+  <!-- Lock body -->
+  <rect x="37" y="56" width="54" height="44" rx="8" fill="url(#gold)" stroke="#231410" stroke-width="3"/>
+  <rect x="43" y="62" width="42" height="32" rx="4" fill="#3a1214" fill-opacity="0.32"/>
+  <!-- Keyhole -->
+  <circle cx="64" cy="74" r="6.5" fill="#230d0f"/>
+  <path d="M60.5 78 L67.5 78 L69.5 91 L58.5 91 Z" fill="#230d0f"/>
+</svg>

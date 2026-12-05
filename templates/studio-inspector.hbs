@@ -1,0 +1,75 @@
+<div class="pp-inspector">
+  <div class="pp-inspector__section">
+    <div class="pp-inspector__header">
+      <span>{{localize "PP_PREFABS.Studio.Inventory"}}</span>
+      <span class="pp-mono pp-muted" data-stat="total">{{stats.total}} {{localize "PP_PREFABS.Common.Objects"}}</span>
+    </div>
+    <div class="pp-inventory-grid">
+      <div class="pp-inv-row"><span><i class="fa-solid fa-cubes"></i> {{localize "PP_PREFABS.Types.Tiles"}}</span><strong class="pp-mono" data-stat="tiles">{{stats.tiles}}</strong></div>
+      <div class="pp-inv-row"><span><i class="fa-solid fa-border-all"></i> {{localize "PP_PREFABS.Types.Walls"}}</span><strong class="pp-mono" data-stat="walls">{{stats.walls}}</strong></div>
+      <div class="pp-inv-row"><span><i class="fa-solid fa-lightbulb"></i> {{localize "PP_PREFABS.Types.Lights"}}</span><strong class="pp-mono" data-stat="lights">{{stats.lights}}</strong></div>
+      <div class="pp-inv-row"><span><i class="fa-solid fa-music"></i> {{localize "PP_PREFABS.Types.Sounds"}}</span><strong class="pp-mono" data-stat="sounds">{{stats.sounds}}</strong></div>
+      <div class="pp-inv-row"><span><i class="fa-solid fa-user-secret"></i> {{localize "PP_PREFABS.Types.Tokens"}}</span><strong class="pp-mono" data-stat="tokens">{{stats.tokens}}</strong></div>
+      <div class="pp-inv-row"><span><i class="fa-solid fa-draw-polygon"></i> {{localize "PP_PREFABS.Types.Regions"}}</span><strong class="pp-mono" data-stat="regions">{{stats.regions}}</strong></div>
+    </div>
+    <div class="pp-inspector__meta-line pp-mono">
+      <span data-meta="bounds">{{localize "PP_PREFABS.Studio.Bounds"}}: {{gridCols}} &times; {{gridRows}}</span>
+      <span data-meta="anchor">(0,0) = {{anchor.x}}, {{anchor.y}}</span>
+    </div>
+  </div>
+
+  <div class="pp-inspector__section">
+    <div class="pp-inspector__header">
+      <span>{{localize "PP_PREFABS.Studio.IntegrityTitle"}}</span>
+    </div>
+    <ul class="pp-integrity-list">
+      {{#each integrityItems}}
+      <li class="pp-integrity-item is-{{this.level}}">
+        <i class="{{this.icon}}"></i>
+        <span>{{this.text}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  <div class="pp-inspector__section pp-form-stack">
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.Category"}}</span>
+      <select name="category">
+        {{#each categoryOptions}}
+        <option value="{{this.value}}" {{#if (eq this.value ../category)}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </label>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.NewCategory"}}</span>
+      <input type="text" name="customCategory" value="{{customCategory}}" placeholder="{{localize 'PP_PREFABS.Fields.NewCategoryPlaceholder'}}" />
+    </label>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.Tags"}}</span>
+      <input type="text" name="tags" value="{{tagsText}}" placeholder="{{localize 'PP_PREFABS.Fields.TagsPlaceholder'}}" />
+    </label>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.DefaultSnap"}}</span>
+      <select name="defaultSnap">
+        {{#each snapModes}}
+        <option value="{{this.value}}" {{#if (eq this.value ../defaultSnap)}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+    </label>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.Fields.Description"}}</span>
+      <textarea name="description" rows="2" placeholder="{{localize 'PP_PREFABS.Fields.DescriptionPlaceholder'}}">{{description}}</textarea>
+    </label>
+
+    {{#if thumbnail}}
+    <div class="pp-inspector__thumb">
+      <img src="{{thumbnail}}" alt="Thumbnail" />
+    </div>
+    {{/if}}
+  </div>
+</div>

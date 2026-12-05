@@ -1,0 +1,81 @@
+<div class="pp-dialog-body">
+  <div class="pp-inspector__section">
+    <div class="pp-inspector__header">
+      <span><i class="fa-solid fa-file-export"></i> {{localize "PP_PREFABS.ImportExport.ExportSection"}}</span>
+      <div style="display:flex;gap:0.35rem;">
+        <button type="button" class="pp-btn pp-btn--ghost pp-btn--xs" data-action="selectAllExport">{{localize "PP_PREFABS.Common.All"}}</button>
+        <button type="button" class="pp-btn pp-btn--ghost pp-btn--xs" data-action="selectNoneExport">{{localize "PP_PREFABS.Common.None"}}</button>
+      </div>
+    </div>
+
+    {{#if hasWorldEntries}}
+    <div class="pp-import-list">
+      {{#each worldEntries}}
+      <label class="pp-import-row">
+        <span>
+          <input type="checkbox" name="exportUuid" value="{{this.uuid}}" {{#if this.checked}}checked{{/if}} />
+          <strong>{{this.name}}</strong>
+          <span class="pp-muted">({{this.category}})</span>
+        </span>
+        <span class="pp-mono pp-muted">{{this.total}}</span>
+      </label>
+      {{/each}}
+    </div>
+
+    <label class="pp-import-row">
+      <span>
+        <input type="checkbox" name="embedThumbnails" {{#if embedThumbnails}}checked{{/if}} />
+        {{localize "PP_PREFABS.ImportExport.EmbedThumbnails"}}
+      </span>
+    </label>
+
+    <div class="pp-dialog-footer" style="border:none;padding-top:0;">
+      <button type="button" class="pp-btn pp-btn--primary" data-action="runExport">
+        <i class="fa-solid fa-download"></i>
+        <span>{{localize "PP_PREFABS.ImportExport.ExportButton"}}</span>
+      </button>
+    </div>
+    {{else}}
+    <p class="pp-muted" style="margin:0;">{{localize "PP_PREFABS.ImportExport.NoWorldPrefabs"}}</p>
+    {{/if}}
+  </div>
+
+  <div class="pp-inspector__section">
+    <div class="pp-inspector__header">
+      <span><i class="fa-solid fa-file-import"></i> {{localize "PP_PREFABS.ImportExport.ImportSection"}}</span>
+    </div>
+
+    <label class="pp-field">
+      <span>{{localize "PP_PREFABS.ImportExport.ChooseFile"}}</span>
+      <input type="file" name="importFile" accept=".json,.pp-prefab.json,application/json" />
+    </label>
+
+    <label class="pp-import-row">
+      <span>
+        <input type="checkbox" name="overwriteExisting" {{#if overwriteExisting}}checked{{/if}} />
+        {{localize "PP_PREFABS.ImportExport.OverwriteExisting"}}
+      </span>
+    </label>
+
+    {{#if importPreview}}
+      {{#if importPreview.valid}}
+      <div class="pp-integrity-item is-ok">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>{{localize "PP_PREFABS.ImportExport.PreviewReady" count=importPreview.prefabs.length}}</span>
+      </div>
+      {{else}}
+      <div class="pp-integrity-item is-warn">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>{{#each importPreview.errors}}{{this}} {{/each}}</span>
+      </div>
+      {{/if}}
+    {{/if}}
+
+    <div class="pp-dialog-footer" style="border:none;padding-top:0;">
+      <button type="button" class="pp-btn pp-btn--primary" data-action="runImport">
+        <i class="fa-solid fa-upload"></i>
+        <span>{{localize "PP_PREFABS.ImportExport.ImportButton"}}</span>
+      </button>
+    </div>
+  </div>
+</div>

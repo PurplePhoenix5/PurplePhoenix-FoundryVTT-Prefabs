@@ -1,0 +1,281 @@
+{
+  "PP_PREFABS": {
+    "Settings": {
+      "ScaleToTargetGrid": {
+        "Name": "Scale to Target Grid Size",
+        "Hint": "Proportionally scales prefabs on placement to match the target scene's grid size."
+      },
+      "DefaultSnapMode": {
+        "Name": "Default Placement Grid Snap",
+        "Hint": "Controls how the prefab anchor snaps to the grid while stamping (hold Shift anytime for free placement)."
+      },
+      "MinimizeBrowserOnStamp": {
+        "Name": "Auto-Minimize Browser While Placing",
+        "Hint": "Automatically minimizes the Browser when selecting a Prefab, Tile, or Token to place, and reopens it once placement completes or is cancelled."
+      },
+      "ReplaceFaNexusLauncher": {
+        "Name": "Replace Bottom-Left FA Nexus Button",
+        "Hint": "Replaces the FA Nexus launcher button above the player list with our unified Prefabs & Tiles Browser button."
+      },
+      "HideFaNexusLayersTab": {
+        "Name": "Hide FA Nexus Layers Sidebar Tab",
+        "Hint": "Hides the FA Nexus Layer Manager tab from the right Foundry sidebar."
+      },
+      "RotateFaNexusShadows": {
+        "Name": "Rotate FA Nexus Drop Shadows",
+        "Hint": "By default, global scene light direction is preserved when rotating a prefab. Enable to rotate FA Nexus shadow angles with the instance."
+      },
+      "HideJournalFolder": {
+        "Name": "Hide Prefabs Folder in Journal Directory",
+        "Hint": "Hides the auto-managed 'PurplePhoenix Prefabs' world folder from the Journal sidebar."
+      },
+      "ShowStudioInDirectory": {
+        "Name": "Show Studio Scene in Scene Directory (Debug)",
+        "Hint": "Makes the hidden Studio workbench scene visible in the Scenes sidebar. Normally not needed."
+      },
+      "CustomThumbnailDir": {
+        "Name": "Custom Thumbnail Directory",
+        "Hint": "Optional path inside Foundry Data for prefab thumbnails. Leave empty to use persistent module storage."
+      }
+    },
+    "SnapMode": {
+      "Grid": "Grid Intersection",
+      "Half": "Half Grid",
+      "Center": "Grid Cell Center",
+      "Free": "Free (No Snap)"
+    },
+    "Controls": {
+      "Title": "Prefabs",
+      "ToolSelect": "Select & Manipulate Prefab Instances",
+      "ToolCapture": "Capture Map Area as Prefab",
+      "ToolBrowser": "Open Prefab Browser",
+      "ToolStudio": "Build New Prefab in Studio"
+    },
+    "Keybindings": {
+      "OpenBrowserName": "Open Prefab Browser",
+      "OpenBrowserHint": "Opens or focuses the Prefab Library window.",
+      "OpenStudioName": "New Prefab in Studio",
+      "OpenStudioHint": "Opens the hidden Prefab Studio with a blank canvas."
+    },
+    "Common": {
+      "Cancel": "Cancel",
+      "Delete": "Delete",
+      "Copy": "Copy",
+      "CopySuffix": "Copy",
+      "Stop": "Stop",
+      "All": "All",
+      "None": "None",
+      "Flip": "Flip",
+      "Free": "Free",
+      "Objects": "Objects"
+    },
+    "Types": {
+      "Tiles": "Tiles",
+      "Walls": "Walls",
+      "Lights": "Lights",
+      "Sounds": "Sounds",
+      "Tokens": "Tokens",
+      "Regions": "Regions"
+    },
+    "Source": {
+      "World": "World",
+      "Builtin": "Examples (Built-in)"
+    },
+    "Categories": {
+      "LightsProps": "Lights & Props",
+      "CampsTents": "Camps & Tents",
+      "Buildings": "Buildings",
+      "TrapsMatt": "Traps & MATT",
+      "Misc": "Miscellaneous"
+    },
+    "Fields": {
+      "Name": "Name",
+      "Category": "Category",
+      "NewCategory": "New Category (optional)",
+      "NewCategoryPlaceholder": "e.g. Tavern, Dungeon...",
+      "Tags": "Tags (comma-separated)",
+      "TagsPlaceholder": "e.g. fire, camp, roof, trap",
+      "DefaultSnap": "Default Snap",
+      "Description": "Description",
+      "DescriptionPlaceholder": "Short note about contents or usage..."
+    },
+    "Badges": {
+      "Roof": "Roof"
+    },
+    "Integrity": {
+      "InternalLinks": "{count} internal link(s) detected (MATT/Regions) — automatically stored as relative references.",
+      "MattRelativeLocations": "{count} MATT coordinate location(s) will transform relative to the anchor.",
+      "FaNexusPreserved": "FA Nexus flags & visual effects preserved.",
+      "OverheadPreserved": "Overhead roof / elevation & occlusion detected.",
+      "WorldActors": "{count} token(s) reference world Actors (note when exporting to other worlds).",
+      "ExternalSceneLinks": "{count} link(s) point to objects outside this prefab.",
+      "Empty": "No objects in this prefab yet."
+    },
+    "Studio": {
+      "Badge": "Prefab Studio",
+      "DefaultName": "New Prefab",
+      "NamePlaceholder": "Prefab name...",
+      "PlayersSee": "Players still see: {scene}",
+      "PlayersHintTooltip": "Only your GM view is inside the hidden workbench scene. Players remain undisturbed on the active scene.",
+      "NoActiveScene": "No active scene",
+      "ToggleDarknessTooltip": "Toggle Day / Night preview (for light prefabs)",
+      "SetAnchor": "Set Anchor",
+      "PickAnchorTooltip": "Click on the canvas to reposition anchor (0,0) (Shift = free)",
+      "PickAnchorHint": "Click on the canvas to set anchor (0,0) (Right-click or Esc to cancel).",
+      "CenterAnchorTooltip": "Auto-center anchor on current objects",
+      "CaptureThumbTooltip": "Capture thumbnail now",
+      "ThumbnailCaptured": "Thumbnail captured.",
+      "ToggleInspectorTooltip": "Toggle Prefab Inspector",
+      "SaveAndReturn": "Save & Return",
+      "InspectorTitle": "Prefab Contents",
+      "Inventory": "Live Inventory",
+      "Bounds": "Size",
+      "IntegrityTitle": "Integrity Check",
+      "AnchorLabel": "Anchor (0,0)",
+      "LockTitle": "Prefab Studio Already In Use",
+      "LockBody": "Prefab Studio is currently being used by {user}. Do you want to take over the workbench?",
+      "LeftStudioTitle": "Unsaved Studio Draft",
+      "LeftStudioBody": "You left Prefab Studio without saving \"{name}\". Return to Studio or discard this draft?",
+      "ReturnToStudio": "Return to Studio",
+      "DiscardDraft": "Discard Draft",
+      "CannotSaveEmpty": "This prefab has no objects yet.",
+      "NameRequired": "Please enter a name for this prefab.",
+      "SavedSuccess": "Prefab \"{name}\" saved.",
+      "CancelTitle": "Cancel Studio?",
+      "CancelBody": "Unsaved changes in Prefab Studio will be lost. Discard and return?",
+      "CannotActivate": "The hidden Prefab Studio scene cannot be activated for players."
+    },
+    "Browser": {
+      "Title": "Prefabs & Tiles",
+      "TabPrefabs": "Prefabs",
+      "TabTiles": "Tiles (FA)",
+      "TabTokens": "Tokens (FA)",
+      "SearchPlaceholder": "Search (name, tags, category)...",
+      "FaSearchPlaceholder": "Search FA catalog (e.g. campfire, tree, wolf)...",
+      "SourceTooltip": "Filter by source (World or Compendium)",
+      "SourceAll": "All Sources",
+      "SortTooltip": "Sort order",
+      "SortUpdated": "Recently Updated",
+      "SortName": "Name (A–Z)",
+      "SortSize": "Object Count",
+      "CaptureSelectionTooltip": "Create Prefab from Current Selection",
+      "ImportExportTooltip": "JSON Import & Export",
+      "NewInStudio": "New in Studio",
+      "CategoryAll": "All",
+      "Favorites": "Favorites",
+      "FavoritesOnlyTooltip": "Show Favorites only",
+      "FavoriteAdd": "Add to Favorites",
+      "FavoriteRemove": "Remove from Favorites",
+      "ActionEdit": "Edit in Studio",
+      "ActionDuplicate": "Duplicate",
+      "ActionImportWorld": "Import to World (Editable)",
+      "ActionCopyCompendium": "Copy to Compendium",
+      "ActionExport": "Export as JSON",
+      "NoSearchMatches": "No items match your search.",
+      "EmptyTitle": "No Prefabs Yet",
+      "EmptyBody": "Build your first prefab in Studio or use the Capture tool to turn objects on any scene into a reusable prefab.",
+      "PlacementMode": "Placement",
+      "ClickCardHint": "Click a card to stamp with live ghost preview",
+      "FaClickCardHint": "Click: Place (with FA edit tools) · Star: Favorite · Shift/Sticky: Multi-place",
+      "FaFoldersAll": "All Folders",
+      "FaFoldersTitle": "Folders",
+      "FaToggleFoldersTooltip": "Toggle folder sidebar",
+      "FaSourcesTooltip": "Configure FA Nexus folders & cloud sources",
+      "FaRefreshTooltip": "Reload / sync FA catalog",
+      "FaStickyLabel": "Sticky",
+      "FaStickyTooltip": "Multi-place mode (ends on Right-Click/Esc)",
+      "FaMainColorLabel": "Main Colors",
+      "FaMainColorTooltip": "Collapse color variants and show only each item's primary color",
+      "FaFreeOnlyLabel": "Free & Local Only",
+      "FaShowPremiumTooltip": "Also show locked Patreon premium items",
+      "FaTokenModeTile": "As Tile (No Border)",
+      "FaTokenModeToken": "As Token",
+      "FaTokenModeTooltip": "Choose whether FA Tokens are placed borderless as Tiles (with FA shadows/HSBC) or as Tokens",
+      "FaThumbSizeTooltip": "Adjust preview thumbnail size",
+      "FaLoading": "Loading FA Nexus catalog...",
+      "FaEmpty": "No FA entries found. Check search, favorites filter, or folder sources.",
+      "FaLoadMore": "Load more ({remaining} remaining)",
+      "FaShowingCount": "{shown} of {total}",
+      "FaPremiumLocked": "This asset requires an active FA Patreon connection.",
+      "FaPlacementFailed": "FA placement failed: {error}",
+      "OpenOriginalFaNexus": "Open original FA Nexus window",
+      "Duplicated": "Prefab \"{name}\" duplicated.",
+      "ImportedFromCompendium": "Prefab \"{name}\" copied to World library.",
+      "CopyToCompendiumTitle": "Copy to Compendium",
+      "SelectCompendiumLabel": "Select target JournalEntry Compendium:",
+      "CopiedToCompendium": "Prefab copied to Compendium.",
+      "DeleteTitle": "Delete Prefab?",
+      "DeleteBody": "Permanently delete prefab \"{name}\"? Existing instances already placed on scenes will remain intact."
+    },
+    "Launcher": {
+      "Label": "Prefabs & Tiles",
+      "LabelNoFa": "Prefabs",
+      "Tooltip": "Left-click: Open Prefabs & Tiles Browser · Right-click: New Prefab in Studio"
+    },
+    "Ghost": {
+      "ShortcutsHint": "Q/E: 90° · Shift/Ctrl+Wheel: Rotate · F/G: Flip · Shift: Free · Click: Stamp · Right-Click/Esc: Stop"
+    },
+    "Instance": {
+      "MultiSelected": "{count} Instances",
+      "RotateLeft": "Rotate 90° Counter-Clockwise",
+      "RotateRight": "Rotate 90° Clockwise",
+      "FlipH": "Flip Horizontally",
+      "FlipV": "Flip Vertically",
+      "Lock": "Lock Prefab",
+      "Unlock": "Unlock Prefab",
+      "LockedNotice": "This prefab instance is locked. Right-click → click the lock icon to unlock it.",
+      "Duplicate": "Duplicate Instance (with fresh MATT UUIDs)",
+      "Duplicated": "Instance duplicated with freshly remapped IDs.",
+      "SaveBack": "Save Changes Back to Prefab",
+      "SaveBackTitle": "Save Back to Prefab?",
+      "SaveBackOverwriteBody": "Current changes on this instance will overwrite the \"{name}\" blueprint in your World library.",
+      "SaveBackNewBody": "The original blueprint is not directly writable. Save this instance as a new World prefab \"{name}\"?",
+      "Unlink": "Unlink Group",
+      "UnlinkTitle": "Unlink Instance?",
+      "UnlinkBody": "Remove prefab grouping from {count} instance(s)? All objects will stay on the scene as regular Foundry placeables.",
+      "Unlinked": "Prefab instance unlinked.",
+      "DeleteTitle": "Delete Prefab Instance?",
+      "DeleteBody": "Delete \"{label}\" and all {members} linked objects from this scene?",
+      "Copied": "Copied {count} instance(s) — press Ctrl+V to paste."
+    },
+    "Capture": {
+      "DialogTitle": "Capture Selection as Prefab",
+      "DefaultName": "Captured Prefab",
+      "EmptyArea": "No supported objects found on the active level inside that area.",
+      "EmptySelection": "No objects currently selected — drag a rectangle on the map to capture.",
+      "AnchorMode": "Anchor Point",
+      "AnchorCenter": "Center (Grid)",
+      "AnchorTopLeft": "Top-Left (Grid)",
+      "IncludedTypes": "Included Object Types",
+      "OpenInStudio": "Refine in Studio",
+      "SaveDirect": "Save Directly"
+    },
+    "ImportExport": {
+      "Title": "Prefabs Import & Export (JSON)",
+      "ExportSection": "Export World Prefabs",
+      "EmbedThumbnails": "Embed WebP thumbnails inside JSON file",
+      "ExportButton": "Download Selected as JSON",
+      "NoWorldPrefabs": "No World prefabs available to export.",
+      "ImportSection": "Import Prefabs from JSON",
+      "ChooseFile": "Choose file (.pp-prefab.json / .json)",
+      "OverwriteExisting": "Overwrite existing World prefabs with matching ID",
+      "PreviewReady": "{count} valid prefab(s) ready to import.",
+      "ImportButton": "Import to World",
+      "ExportDone": "Exported {count} prefab(s).",
+      "NoFileSelected": "Please choose a JSON file first.",
+      "ImportDone": "Successfully imported {count} prefab(s)."
+    },
+    "Warnings": {
+      "MissingActorsPlaced": "Note: World Actors not found ({names}) — tokens were placed as standalone unlinked tokens.",
+      "MemberLocked": "This object belongs to a linked Prefab instance. Move it on the Prefabs layer or Unlink the prefab via Right-Click HUD first."
+    },
+    "Errors": {
+      "CompendiumLocked": "This Compendium is locked. Please unlock it first.",
+      "PrefabNotFound": "Prefab could not be found.",
+      "NothingToExport": "No prefabs selected for export.",
+      "PlacementFailed": "Failed to place prefab: {error}",
+      "CannotStampInStudio": "This action is not available inside the Studio scene.",
+      "NoWritableCompendium": "No unlocked JournalEntry Compendium found. Create or unlock a Journal Compendium first."
+    }
+  }
+}

@@ -1,0 +1,392 @@
+<div class="pp-browser">
+  {{#if faActive}}
+  <nav class="pp-browser__tabs" role="tablist">
+    <div class="pp-browser__tabs-group">
+      {{#each tabs}}
+      <button
+        type="button"
+        role="tab"
+        class="pp-browser-tab {{#if this.active}}is-active{{/if}}"
+        aria-selected="{{#if this.active}}true{{else}}false{{/if}}"
+        data-action="switchTab"
+        data-tab="{{this.id}}"
+      >
+        <i class="{{this.icon}}"></i>
+        <span>{{this.label}}</span>
+        <span class="pp-browser-tab__count" {{#if (eq this.count null)}}style="display:none;"{{/if}}>{{this.count}}</span>
+      </button>
+      {{/each}}
+    </div>
+
+    <div class="pp-browser__tabs-right">
+      <button
+        type="button"
+        class="pp-icon-btn"
+        data-action="openOriginalFaNexus"
+        data-tooltip="{{localize 'PP_PREFABS.Browser.OpenOriginalFaNexus'}}"
+      >
+        <i class="fa-solid fa-up-right-from-square"></i>
+      </button>
+    </div>
+  </nav>
+  {{/if}}
+
+  {{#if isPrefabsTab}}
+  <!-- ==================== TAB 1: PREFABS ==================== -->
+  <header class="pp-browser__toolbar">
+    <div class="pp-browser__search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="search"
+        name="search"
+        value="{{searchQuery}}"
+        placeholder="{{localize 'PP_PREFABS.Browser.SearchPlaceholder'}}"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost pp-btn--fav {{#if prefabFavoritesOnly}}is-active{{/if}}"
+      data-action="togglePrefabFavorites"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FavoritesOnlyTooltip'}}"
+    >
+      <i class="{{#if prefabFavoritesOnly}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i>
+      <span class="pp-fav-count">{{prefabFavCount}}</span>
+    </button>
+
+    <select name="source" class="pp-select" data-tooltip="{{localize 'PP_PREFABS.Browser.SourceTooltip'}}">
+      {{#each sources}}
+      <option value="{{this.value}}" {{#if (eq this.value ../selectedSource)}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+
+    <select name="sort" class="pp-select" data-tooltip="{{localize 'PP_PREFABS.Browser.SortTooltip'}}">
+      {{#each sortOptions}}
+      <option value="{{this.value}}" {{#if (eq this.value ../sortBy)}}selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost"
+      data-action="captureSelection"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.CaptureSelectionTooltip'}}"
+    >
+      <i class="fa-solid fa-object-ungroup"></i>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost"
+      data-action="openImportExport"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.ImportExportTooltip'}}"
+    >
+      <i class="fa-solid fa-file-arrow-up"></i>
+    </button>
+
+    <button type="button" class="pp-btn pp-btn--primary" data-action="newInStudio">
+      <i class="fa-solid fa-plus"></i>
+      <span>{{localize "PP_PREFABS.Browser.NewInStudio"}}</span>
+    </button>
+  </header>
+
+  <nav class="pp-browser__categories">
+    {{#each categoryPills}}
+    <button
+      type="button"
+      class="pp-cat-pill {{#if this.active}}is-active{{/if}}"
+      data-action="selectCategory"
+      data-category="{{this.id}}"
+    >
+      <span>{{this.label}}</span>
+      <span class="pp-cat-pill__count">{{this.count}}</span>
+    </button>
+    {{/each}}
+  </nav>
+
+  <div class="pp-browser__content">
+    {{#if hasCards}}
+    <div class="pp-card-grid">
+      {{#each cards}}
+      <article
+        class="pp-prefab-card {{#if this.isStamping}}is-stamping{{/if}} {{#if this.isFavorite}}is-favorite{{/if}}"
+        data-action="stampPrefab"
+        data-uuid="{{this.uuid}}"
+        data-fav-key="{{this.favKey}}"
+        data-name="{{this.name}}"
+        data-thumb="{{this.thumbnail}}"
+        data-size-label="{{this.sizeLabel}}"
+        data-category-label="{{this.categoryLabel}}"
+        data-source-type="{{this.sourceType}}"
+        data-search="{{this.name}} {{this.description}} {{this.category}} {{this.categoryLabel}} {{#each this.tags}}{{this}} {{/each}}"
+      >
+        <div class="pp-prefab-card__thumb">
+          {{#if this.thumbnail}}
+          <img src="{{this.thumbnail}}" alt="{{this.name}}" loading="lazy" />
+          {{else}}
+          <div class="pp-prefab-card__placeholder pp-blueprint-bg">
+            <span>{{this.sizeLabel}}</span>
+          </div>
+          {{/if}}
+          <button
+            type="button"
+            class="pp-fav-btn {{#if this.isFavorite}}is-active{{/if}}"
+            data-action="toggleFavoritePrefab"
+            data-fav-key="{{this.favKey}}"
+            data-tooltip="{{this.favTooltip}}"
+          >
+            <i class="{{#if this.isFavorite}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i>
+          </button>
+          <span class="pp-size-badge">{{this.sizeLabel}}</span>
+          {{#if this.isBuiltin}}
+          <span class="pp-source-badge" data-tooltip="{{this.packLabel}}">
+            <i class="fa-solid fa-box-open"></i>
+          </span>
+          {{else if this.isCompendium}}
+          <span class="pp-source-badge" data-tooltip="{{this.packLabel}}">
+            <i class="fa-solid fa-atlas"></i>
+          </span>
+          {{/if}}
+        </div>
+
+        <div class="pp-prefab-card__body">
+          <div class="pp-prefab-card__top">
+            <h3 class="pp-prefab-card__title" title="{{this.name}}">{{this.name}}</h3>
+            <div class="pp-card-actions">
+              <button type="button" class="pp-icon-btn" data-action="editPrefab" data-tooltip="{{localize 'PP_PREFABS.Browser.ActionEdit'}}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" class="pp-icon-btn" data-action="duplicatePrefab" data-tooltip="{{localize 'PP_PREFABS.Browser.ActionDuplicate'}}">
+                <i class="fa-solid fa-copy"></i>
+              </button>
+              <button
+                type="button"
+                class="pp-icon-btn"
+                data-action="compendiumTransfer"
+                data-tooltip="{{#if this.isExternalSource}}{{localize 'PP_PREFABS.Browser.ActionImportWorld'}}{{else}}{{localize 'PP_PREFABS.Browser.ActionCopyCompendium'}}{{/if}}"
+              >
+                <i class="fa-solid {{#if this.isExternalSource}}fa-download{{else}}fa-atlas{{/if}}"></i>
+              </button>
+              <button type="button" class="pp-icon-btn" data-action="exportPrefab" data-tooltip="{{localize 'PP_PREFABS.Browser.ActionExport'}}">
+                <i class="fa-solid fa-file-export"></i>
+              </button>
+              {{#unless this.readonly}}
+              <button type="button" class="pp-icon-btn is-danger" data-action="deletePrefab" data-tooltip="{{localize 'PP_PREFABS.Common.Delete'}}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              {{/unless}}
+            </div>
+          </div>
+
+          {{#if this.description}}
+          <p class="pp-prefab-card__desc">{{this.description}}</p>
+          {{/if}}
+
+          <div class="pp-prefab-card__badges">
+            {{#each this.badges}}
+            <span class="pp-mini-badge">{{this}}</span>
+            {{/each}}
+            {{#if this.hasFaNexus}}
+            <span class="pp-mini-badge is-accent">FA</span>
+            {{/if}}
+            {{#if this.hasMatt}}
+            <span class="pp-mini-badge is-matt">MATT</span>
+            {{/if}}
+            {{#if this.hasOverhead}}
+            <span class="pp-mini-badge is-roof">{{localize "PP_PREFABS.Badges.Roof"}}</span>
+            {{/if}}
+          </div>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+    <div class="pp-browser-empty pp-browser-empty-search" style="display:none;">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <p>{{localize "PP_PREFABS.Browser.NoSearchMatches"}}</p>
+    </div>
+    {{else}}
+    <div class="pp-browser-empty">
+      <i class="pp-icon-blueprint-pen"></i>
+      <h3>{{localize "PP_PREFABS.Browser.EmptyTitle"}}</h3>
+      <p>{{localize "PP_PREFABS.Browser.EmptyBody"}}</p>
+      <button type="button" class="pp-btn pp-btn--primary" data-action="newInStudio">
+        <i class="fa-solid fa-plus"></i>
+        <span>{{localize "PP_PREFABS.Browser.NewInStudio"}}</span>
+      </button>
+    </div>
+    {{/if}}
+  </div>
+  {{else}}
+  <!-- ==================== TAB 2 & 3: FA TILES / TOKENS ==================== -->
+  <header class="pp-browser__toolbar pp-browser__toolbar--fa">
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#if faFoldersOpen}}is-active{{/if}}"
+      data-action="toggleFaFolders"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FaToggleFoldersTooltip'}}"
+    >
+      <i class="fa-solid fa-folder-tree"></i>
+    </button>
+
+    <div class="pp-browser__search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="search"
+        name="faSearch"
+        value="{{faQuery}}"
+        placeholder="{{localize 'PP_PREFABS.Browser.FaSearchPlaceholder'}}"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost pp-btn--fav {{#if faFavoritesOnly}}is-active{{/if}}"
+      data-action="toggleFaFavorites"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FavoritesOnlyTooltip'}}"
+    >
+      <i class="{{#if faFavoritesOnly}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i>
+      <span class="pp-fav-count">{{faFavCount}}</span>
+    </button>
+
+    {{#if isTokensTab}}
+    <div class="pp-segmented" data-tooltip="{{localize 'PP_PREFABS.Browser.FaTokenModeTooltip'}}">
+      <button
+        type="button"
+        class="pp-segmented__btn {{#if faTokenModeIsTile}}is-active{{/if}}"
+        data-action="setTokenPlaceMode"
+        data-mode="tile"
+      >
+        <i class="fa-solid fa-cube"></i>
+        <span>{{localize "PP_PREFABS.Browser.FaTokenModeTile"}}</span>
+      </button>
+      <button
+        type="button"
+        class="pp-segmented__btn {{#unless faTokenModeIsTile}}is-active{{/unless}}"
+        data-action="setTokenPlaceMode"
+        data-mode="token"
+      >
+        <i class="fa-solid fa-user"></i>
+        <span>{{localize "PP_PREFABS.Browser.FaTokenModeToken"}}</span>
+      </button>
+    </div>
+    {{/if}}
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#if faStickyMode}}is-active{{/if}}"
+      data-action="toggleFaSticky"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FaStickyTooltip'}}"
+    >
+      <i class="fa-solid fa-thumbtack"></i>
+      <span>{{localize "PP_PREFABS.Browser.FaStickyLabel"}}</span>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#if faMainColorOnly}}is-active{{/if}}"
+      data-action="toggleFaMainColor"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FaMainColorTooltip'}}"
+    >
+      <i class="fa-solid fa-palette"></i>
+      <span>{{localize "PP_PREFABS.Browser.FaMainColorLabel"}}</span>
+    </button>
+
+    {{#unless faAuthenticated}}
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost {{#unless faShowLockedPremium}}is-active{{/unless}}"
+      data-action="toggleFaShowPremium"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FaShowPremiumTooltip'}}"
+    >
+      <i class="fa-solid fa-unlock"></i>
+      <span>{{localize "PP_PREFABS.Browser.FaFreeOnlyLabel"}}</span>
+    </button>
+    {{/unless}}
+
+    <label class="pp-thumb-slider" data-tooltip="{{localize 'PP_PREFABS.Browser.FaThumbSizeTooltip'}}">
+      <i class="fa-solid fa-grip"></i>
+      <input type="range" name="faThumbSize" min="64" max="144" step="4" value="{{faThumbSize}}" />
+    </label>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost"
+      data-action="openFaSources"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FaSourcesTooltip'}}"
+    >
+      <i class="fa-solid fa-folder-open"></i>
+    </button>
+
+    <button
+      type="button"
+      class="pp-btn pp-btn--ghost"
+      data-action="refreshFaCatalog"
+      data-tooltip="{{localize 'PP_PREFABS.Browser.FaRefreshTooltip'}}"
+    >
+      <i class="fa-solid fa-arrows-rotate"></i>
+    </button>
+  </header>
+
+  <div class="pp-fa-layout {{#unless faFoldersOpen}}is-folders-collapsed{{/unless}}">
+    <aside class="pp-fa-folders">
+      <div class="pp-fa-folders__header">
+        <span>{{localize "PP_PREFABS.Browser.FaFoldersTitle"}}</span>
+      </div>
+      <div class="pp-fa-folders__list"></div>
+    </aside>
+
+    <div class="pp-fa-grid-wrap">
+      <div class="pp-fa-loading" style="display:none;">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span class="pp-fa-loading__text">{{localize "PP_PREFABS.Browser.FaLoading"}}</span>
+      </div>
+
+      <div class="pp-fa-grid"></div>
+
+      <div class="pp-fa-empty pp-browser-empty" style="display:none;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p>{{localize "PP_PREFABS.Browser.FaEmpty"}}</p>
+      </div>
+
+      <div class="pp-fa-load-more" style="display:none;">
+        <button type="button" class="pp-btn pp-btn--ghost pp-fa-load-more-btn"></button>
+      </div>
+    </div>
+  </div>
+  {{/if}}
+
+  <footer class="pp-browser__footer">
+    <div class="pp-browser__stamp-state">
+      <strong>{{localize "PP_PREFABS.Browser.PlacementMode"}}:</strong>
+      {{#if isStamping}}
+      <span class="pp-stamp-active-name">{{activeStampName}}</span>
+      <button type="button" class="pp-btn pp-btn--ghost pp-btn--xs" data-action="stopStamping">
+        {{localize "PP_PREFABS.Common.Stop"}}
+      </button>
+      {{else}}
+      <span class="pp-muted">
+        {{#if isPrefabsTab}}
+        {{localize "PP_PREFABS.Browser.ClickCardHint"}}
+        {{else}}
+        {{localize "PP_PREFABS.Browser.FaClickCardHint"}}
+        {{/if}}
+      </span>
+      {{/if}}
+    </div>
+
+    {{#if isPrefabsTab}}
+    <div class="pp-browser__shortcuts">
+      <span>Q / E: 90°</span>
+      <span>F / G: {{localize "PP_PREFABS.Common.Flip"}}</span>
+      <span>Shift: {{localize "PP_PREFABS.Common.Free"}}</span>
+      <span>Esc: {{localize "PP_PREFABS.Common.Stop"}}</span>
+    </div>
+    {{else}}
+    <div class="pp-browser__shortcuts">
+      <span class="pp-fa-count-label"></span>
+      <span>Shift: {{localize "PP_PREFABS.Browser.FaStickyLabel"}}</span>
+      <span>Esc: {{localize "PP_PREFABS.Common.Stop"}}</span>
+    </div>
+    {{/if}}
+  </footer>
+</div>
